@@ -9,9 +9,8 @@ use media_core::annotations::{
 use media_core::{Timebase, Timestamp};
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
-use three_d_processing_core::Point3d;
-use three_d_processing_core::annotations::{
-    CoordinateFrameRef, CoordinateUnit, SpatialBinding, SpatialSelector,
+use three_d_processing_core::{
+    CoordinateFrameRef, CoordinateUnit, Point3d, SpatialBinding, SpatialSelector,
 };
 
 use crate::project::ProjectSnapshot;
@@ -291,10 +290,13 @@ fn build_record(
         .attribute(FRAME_INDEX_ATTRIBUTE, request.frame_index.to_string())
         .attribute(COLMAP_POINT_ID_ATTRIBUTE, request.point_id.to_string());
 
-    if let Some(note) = request.note.map(|note| note.trim().to_string()) {
-        if !note.is_empty() {
-            annotation = annotation.value(AnnotationValue::Text(note));
-        }
+    if let Some(note) = request
+        .note
+        .as_deref()
+        .map(str::trim)
+        .filter(|note| !note.is_empty())
+    {
+        annotation = annotation.value(AnnotationValue::Text(note.to_owned()));
     }
     if let Some(region) = request.region {
         annotation = annotation

@@ -31,7 +31,7 @@ The Rust app consumes each capability from its current source owner. `moenarch-m
 
 ```bash
 git clone https://github.com/moritzbrantner/moenarch-foundation.git
-git -C moenarch-foundation checkout fb51ab465ecd4d8086ac37ad0a9a2268b570e09f
+git -C moenarch-foundation checkout 625df15b835b43f2678aea8fdc82aca80dffe562
 
 git clone https://github.com/moritzbrantner/3d-lab.git
 git -C 3d-lab checkout 13d00fc7b69b1aceedbf4f3a67ecd2e3f4b36476
