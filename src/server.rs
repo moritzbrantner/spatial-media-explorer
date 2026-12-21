@@ -108,7 +108,7 @@ pub async fn serve(
     frontend_dir: PathBuf,
     annotations_path: Option<PathBuf>,
 ) -> Result<(), Box<dyn std::error::Error>> {
-    let annotations = AnnotationStore::load(annotations_path)?;
+    let store = AnnotationStore::load(annotations_path)?;
     let index = frontend_dir.join("index.html");
     let static_files = ServeDir::new(frontend_dir).not_found_service(ServeFile::new(index));
     let app = Router::new()
@@ -124,7 +124,7 @@ pub async fn serve(
         .layer(TraceLayer::new_for_http())
         .with_state(AppState {
             snapshot: Arc::new(snapshot),
-            annotations: Arc::new(RwLock::new(annotations)),
+            annotations: Arc::new(RwLock::new(store)),
         });
 
     let listener = tokio::net::TcpListener::bind(address).await?;

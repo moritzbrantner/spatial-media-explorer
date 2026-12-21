@@ -6,7 +6,7 @@
       {
         "package": "moenarch-media-core",
         "git": "https://github.com/moritzbrantner/moenarch-foundation",
-        "rev": "fb51ab465ecd4d8086ac37ad0a9a2268b570e09f",
+        "rev": "625df15b835b43f2678aea8fdc82aca80dffe562",
         "localPath": "../moenarch-foundation/crates/media/media-core"
       },
       {
