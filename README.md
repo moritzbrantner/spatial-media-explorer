@@ -78,6 +78,8 @@ cd frontend
 bun run dev
 ```
 
+If the Rust server runs with another `--port`, start Vite with `BACKEND_URL=http://127.0.0.1:<port>`.
+
 Vite serves `http://127.0.0.1:5173` and proxies `/api` and `/media` to the Rust process.
 
 ## Authoring workflow
